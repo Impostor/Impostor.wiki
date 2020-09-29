@@ -2,11 +2,21 @@ There are currently two modes to run the Impostor server in. The first way is th
 
 ## Single server
 
+### Without docker
 1. Find the [latest release](https://github.com/AeonLucid/Impostor/releases/latest).
 2. Download either the Windows or the Linux version.
 3. Extract the zip.
 4. Modify `config.json` to your liking.
 5. Run `Impostor.Server.exe` (Windows) / `Impostor.Server` (Linux)
+
+### Using docker
+
+[![Docker Image](https://img.shields.io/docker/v/aeonlucid/impostor?sort=semver)](https://hub.docker.com/repository/docker/aeonlucid/impostor)
+[![Docker Image](https://img.shields.io/docker/v/aeonlucid/impostor/edge)](https://hub.docker.com/repository/docker/aeonlucid/impostor)
+
+```
+docker run -p 22023:22023/udp aeonlucid/impostor
+```
 
 ## Multiple servers
 
