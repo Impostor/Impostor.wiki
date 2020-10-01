@@ -22,7 +22,7 @@ docker run -p 22023:22023/udp aeonlucid/impostor
 
 **This is only in the `dev` branch at this moment so you will need to build it yourself.**
 
-~Follow the steps from the single server on two or more servers.~
+Follow the steps from the single server on two or more servers.
 
 ### Master server
 
@@ -41,15 +41,14 @@ Example configuration:
   "ServerRedirector": {
     "Enabled": true,
     "Master": true,
-    "Redis": "127.0.0.1:6379",
+    "Locator": {
+      "Redis": "",
+      "UdpMasterEndpoint": "127.0.0.1:22023"
+    },
     "Nodes": [
       {
         "Ip": "127.0.0.1",
         "Port": 22024
-      },
-      {
-        "Ip": "127.0.0.1",
-        "Port": 22025
       }
     ]
   }
@@ -71,9 +70,12 @@ Example configuration:
     "ListenPort": 22024
   },
   "ServerRedirector": {
-    "Enabled": true,
-    "Master": false,
-    "Redis": "127.0.0.1:6379"
+    "Enabled": false,
+    "Master": true,
+    "Locator": {
+      "Redis": "",
+      "UdpMasterEndpoint": "127.0.0.1:22023"
+    }
   }
 }
 ```
